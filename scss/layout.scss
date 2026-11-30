@@ -17,16 +17,17 @@ body {
   transition: all 0.25s ease;
   // border-bottom: 3px solid #064d00;
   &::after {
-    content: "";
     display: block;
-    width: 100%;
-    height: 1px;
-    background-color: #fff;
     position: absolute;
     top: 99px;
+    width: 100%;
+    height: 1px;
+    content: "";
+    background-color: #fff;
+    pointer-events: none;
   }
   &.active {
-    height: 300px;
+    height: 320px;
     background-color: #fff;
     &::after {
       background-color: #ccc;
@@ -62,13 +63,31 @@ body {
           padding: 0 40px;
         }
         .sub {
-          font-size: 18px;
+          font-size: 16px;
           text-align: center;
+          padding-top: 20px;
           li {
+            &:hover {
+              a {
+                span:after {
+                  transform: scaleX(1);
+                }
+              }
+            }
             a {
               display: flex;
               justify-content: center;
               padding: 10px 0;
+              span::after {
+                display: block;
+                width: calc(100% + 40px);
+                margin-left: -20px;
+                height: 2px;
+                transform: scaleX(0);
+                transition: all 0.3s ease;
+                content: "";
+                background-color: #108800;
+              }
             }
           }
         }
@@ -77,14 +96,14 @@ body {
   }
   .logo {
     position: absolute;
-    left: 50px;
     top: 20px;
+    left: 50px;
     a {
       display: flex;
       align-items: center;
       img {
-        height: 60px;
         width: auto;
+        height: 60px;
       }
       .color {
         position: absolute;
@@ -99,10 +118,23 @@ body {
     align-items: center;
     height: 100px;
     color: #fff;
+    transition: all 0.3s ease;
   }
 }
 
 .main-visual {
-  width: 100%;
-  height: 99vh;
+  video {
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+  }
+  .txt-box {
+    position: absolute;
+    top: 50%;
+    left: 100px;
+    color: #dbcd00;
+    font-size: clamp(24px, 5vw, 64px);
+    transform: translateY(-50%);
+    -webkit-text-stroke: 2px #108800;
+  }
 }
