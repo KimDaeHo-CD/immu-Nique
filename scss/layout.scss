@@ -1,3 +1,21 @@
+* {
+  list-style: none;
+}
+
 body {
   font-family: "Gugi", sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  background-color: chocolate;
+  .gnb {
+    .list {
+      display: flex;
+      justify-content: space-between;
+      gap: 160px;
+    }
+  }
 }
