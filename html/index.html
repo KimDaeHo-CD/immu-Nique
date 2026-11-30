@@ -29,27 +29,57 @@
     />
     <link rel="stylesheet" href="../css/layout.css" />
     <link rel="stylesheet" href="../css/reset.css" />
+    <script src="../js/main.js" async="defer"></script>
     <title>immunique</title>
   </head>
   <body>
-    <header>
+    <header class="header">
       <h1 class="logo">
         <!-- a 태그로 감싸는 이유는 나중에 로고에 홈으로 돌아오는 링크를 걸기 위해서이다! -->
         <a href="">
-          <img src="../images/common/logo.png" alt="" />
+          <img src="../images/common/logo.png" alt="" class="white" />
+          <img src="../images/common/logo-color.png" alt="" class="color" />
         </a>
       </h1>
       <nav class="gnb">
         <ul class="list">
-          <li><a href="">ABOUT US</a></li>
-          <li><a href="">R&D</a></li>
-          <li><a href="">PR</a></li>
-          <li><a href="">Careers</a></li>
+          <li>
+            <a href="" class="depth01">ABOUT US</a>
+            <ul class="sub">
+              <li><a href="">대표 인사</a></li>
+              <li><a href="">회사 개요</a></li>
+              <li><a href="">경영 철학</a></li>
+              <li><a href="">조직 & 네트워크</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="" class="depth01">R&D</a>
+            <ul class="sub">
+              <li><a href="">플랫폼</a></li>
+              <li><a href="">재생의료</a></li>
+              <li><a href="">파이프라인</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="" class="depth01">PR</a>
+            <ul class="sub">
+              <li><a href="">공지</a></li>
+              <li><a href="">뉴스</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="" class="depth01">Career</a>
+          </li>
         </ul>
       </nav>
-      <button class="">
-        <span class="material-symbols-outlined">language</span>
-      </button>
+      <div class="util-menu">
+        <button class="">
+          <span class="material-symbols-outlined">language</span>
+        </button>
+      </div>
     </header>
+    <div class="main-visual">
+      <video src="../images/main/visual-video.mp4" muted autoplay loop></video>
+    </div>
   </body>
 </html>
