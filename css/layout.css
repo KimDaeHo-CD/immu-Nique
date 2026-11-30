@@ -27,7 +27,8 @@ body {
 }
 .header.active {
   height: 320px;
-  background-color: #fff;
+  background-color: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(5px);
 }
 .header.active::after {
   background-color: #ccc;
@@ -74,10 +75,10 @@ body {
 .header .gnb .list li .sub li a span::after {
   display: block;
   width: calc(100% + 40px);
-  margin-left: -20px;
   height: 2px;
   transform: scaleX(0);
   transition: all 0.3s ease;
+  margin-left: -20px;
   content: "";
   background-color: #108800;
 }
