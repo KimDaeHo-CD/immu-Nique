@@ -9,7 +9,6 @@ body {
 
 .header {
   display: flex;
-  overflow: hidden;
   position: fixed;
   z-index: 77;
   justify-content: center;
@@ -74,6 +73,7 @@ body {
   background-color: #ccc;
 }
 .header .gnb {
+  overflow: hidden;
   color: #fff;
   font-size: 22px;
   font-weight: 500;
@@ -104,12 +104,12 @@ body {
 .header .gnb .list li .sub li a span::after {
   display: block;
   width: calc(100% + 40px);
-  height: 2px;
+  height: 3px;
   transform: scaleX(0);
   transition: all 0.3s ease;
   margin-left: -20px;
   content: "";
-  background-color: #063100;
+  background-color: #00802b;
 }
 .header .logo {
   position: absolute;
@@ -133,10 +133,38 @@ body {
   display: flex;
   position: absolute;
   right: 50px;
+  z-index: 66;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
   height: 100px;
   color: #fff;
   transition: all 0.3s ease;
+}
+.header .util-menu .language {
+  display: flex;
+  position: absolute;
+  top: 70px;
+  flex-direction: column;
+  height: auto;
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 15px;
+  border-radius: 3px;
+  pointer-events: none;
+  color: #000000;
+  background-color: #fff;
+}
+.header .util-menu .language a:first-child {
+  padding-bottom: 5px;
+  margin-bottom: 5px;
+  border-bottom: 1px solid #000;
+}
+.header .util-menu .language.on {
+  max-height: 100px;
+  padding: 10px;
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .main-visual video {
@@ -153,5 +181,5 @@ body {
   font-family: "PT Serif";
   font-size: clamp(24px, 5vw, 70px);
   transform: translateY(-50%);
-  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.5);
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.8);
 }

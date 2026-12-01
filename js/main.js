@@ -23,3 +23,15 @@ gnb.addEventListener("mouseenter", () => {
 gnb.addEventListener("mouseleave", () => {
   header.classList.remove("active");
 });
+
+const btnLanguage = document.querySelector(".btn-language");
+const language = document.querySelector(".util-menu .language");
+
+btnLanguage.addEventListener("click", () => {
+  language.classList.toggle("on");
+});
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".util-menu")) {
+    language.classList.remove("on");
+  }
+});
