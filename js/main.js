@@ -29,9 +29,37 @@ const language = document.querySelector(".util-menu .language");
 
 btnLanguage.addEventListener("click", () => {
   language.classList.toggle("on");
+  btnLanguage.classList.toggle("on"); // 추가
 });
 document.addEventListener("click", (e) => {
   if (!e.target.closest(".util-menu")) {
     language.classList.remove("on");
+    btnLanguage.classList.remove("on"); // 추가
   }
+});
+
+// 마우스 올리면 영상 재생되고 내리면 멈추게하는 코드
+document.addEventListener("DOMContentLoaded", () => {
+  const videoBoxes = document.querySelectorAll(".section02 .video-box");
+
+  videoBoxes.forEach((box) => {
+    const video = box.querySelector("video");
+
+    // 영상이 끝났을 때
+    video.addEventListener("ended", () => {
+      // 마우스가 영상 위에 있다면 다시 재생
+      if (box.matches(":hover")) {
+        video.currentTime = 0;
+        video.play().catch(() => {});
+      }
+    });
+
+    box.addEventListener("mouseenter", () => {
+      video.play().catch(() => {});
+    });
+
+    box.addEventListener("mouseleave", () => {
+      video.pause();
+    });
+  });
 });
