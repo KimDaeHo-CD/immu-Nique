@@ -2,5 +2,8 @@
   "workbench.colorCustomizations": {
     "editor.background": "#160d21FF"
   },
-  "editor.tokenColorCustomizations": {}
+  "editor.tokenColorCustomizations": {},
+  "Codegeex.CompletionDelay": 0.5,
+  "Codegeex.Chat.LanguagePreference": "中文",
+  "Codegeex.Comment.LanguagePreference": "中文"
 }
