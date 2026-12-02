@@ -4,16 +4,18 @@
 
 body {
   min-height: 5000px;
-  font-family: "Gugi", sans-serif;
+  font-family: "PT Serif", "Gugi", sans-serif;
 }
 
 .container {
-  max-width: 1600px;
+  max-width: 1500px;
   margin: auto;
+}
+.container.wide {
+  max-width: 1700px;
 }
 
 .heading02 {
-  font-family: "PT Serif";
   font-size: 64px;
   line-height: 1.2;
 }
@@ -97,6 +99,7 @@ body {
 .header .gnb {
   overflow: hidden;
   color: #fff;
+  font-family: "Gugi";
   font-size: 22px;
   font-weight: 500;
   transition: all 0.25s ease;
@@ -210,7 +213,6 @@ body {
   top: 50%;
   left: 100px;
   color: transparent;
-  font-family: "PT Serif";
   font-size: clamp(24px, 5vw, 70px);
   transform: translateY(-50%);
   -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.8);
@@ -240,9 +242,6 @@ body {
   border-top: 1px solid #888888;
   border-bottom: 1px solid #888888;
 }
-.section02 .item-box p {
-  font-family: "PT Serif";
-}
 .section02 .item-box:nth-child(2) {
   flex-direction: row-reverse;
   text-align: right;
@@ -269,4 +268,50 @@ body {
   overflow: hidden;
   width: 100%;
   border-radius: 20px;
+}
+
+.section03 {
+  padding: 150px 0;
+}
+.section03 .container {
+  position: relative;
+}
+.section03 .slider li {
+  overflow: hidden;
+  height: 650px;
+  border-radius: 20px;
+}
+.section03 .slider li.visual01 {
+  background-image: url("../images/main/pipeline_slide_1.png");
+}
+.section03 .slider li.visual02 {
+  background-image: url("../images/main/pipeline_slide_2.png");
+}
+.section03 .info-box {
+  display: flex;
+  position: absolute;
+  top: 50%;
+  z-index: 5;
+  justify-content: space-between;
+  width: 100%;
+  padding: 100px;
+  color: #fff;
+  font-weight: 200;
+  transform: translateY(-50%);
+}
+.section03 .info-box .txt-box {
+  padding: 80px;
+  border-radius: 50px;
+  color: #000;
+  background-color: rgba(255, 255, 255, 0.7);
+}
+.section03 .info-box .txt-box .heading03 {
+  font-size: 32px;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+.section03 .info-box .txt-box .desc {
+  color: #888888;
+  font-size: 24px;
+  margin-bottom: 20px;
 }
