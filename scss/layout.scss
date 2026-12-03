@@ -91,7 +91,7 @@ body {
       }
     }
     .util-menu {
-      color: rgb(0, 100, 30);
+      color: rgb(46, 0, 73);
     }
   }
 
@@ -148,7 +148,7 @@ body {
                 transition: all 0.3s ease;
                 margin-left: -20px;
                 content: "";
-                background-color: #00802b;
+                background-color: #25044b;
               }
             }
           }
@@ -303,79 +303,10 @@ body {
   }
 }
 .section03 {
+  overflow: hidden;
   padding: 150px 0;
-  .container {
-    position: relative;
-  }
-  .slider {
-    li {
-      overflow: hidden;
-      height: 650px;
-      border-radius: 50px;
-      // background-color: #00802b;
-      &.visual01 {
-        background-image: url("../images/main/pipeline_slide_1.png");
-      }
-      &.visual02 {
-        background-image: url("../images/main/pipeline_slide_2.png");
-      }
-    }
-  }
-  .info-box {
-    display: flex;
-    position: absolute;
-    top: 50%;
-    z-index: 5;
-    justify-content: space-between;
-    width: 100%;
-    padding: 0 100px;
-    color: #fff;
-    font-weight: 200;
-    transform: translateY(-50%);
-    align-items: center;
-    .txt-box {
-      padding: 80px;
-      border-radius: 30px;
-      color: #000;
-      background-color: rgba(255, 255, 255, 0.7);
-      .heading03 {
-        font-size: 32px;
-        margin-bottom: 20px;
-        font-weight: 500;
-      }
-      .desc {
-        color: $gray-500;
-        font-size: 24px;
-        margin-bottom: 20px;
-      }
-    }
-  }
-  .rolling-wrap {
-    width: 100%;
-    overflow: hidden;
-  }
 
-  .rolling-txt {
-    display: flex;
-    width: max-content;
-    animation: rolling 10s ease-in-out infinite;
-  }
-
-  .rolling-txt > div {
-    flex: none;
-    white-space: nowrap;
-    // 흘러가는 글자사이 여백 패딩 롸이트
-    padding-right: 0.2em;
-
-    /* 이미지처럼 보이게 하는 스타일 예시 */
-    font-family: "Gugi", serif;
-    font-size: clamp(48px, 8vw, 120px);
-    color: #afacb3;
-    /* 아웃라인 스트로크 적용 */
-    -webkit-text-stroke: 3px #000;
-    text-stroke: 1px #000;
-  }
-
+  // 왼쪽으로 흐르는 텍스트는 키프레임 롤링대신 'marquee' 를 적는다.
   @keyframes rolling {
     0% {
       transform: translateX(0);
@@ -392,6 +323,165 @@ body {
   @media (prefers-reduced-motion: reduce) {
     .rolling-txt {
       animation: none;
+    }
+  }
+  .container {
+    position: relative;
+  }
+  .slider {
+    li {
+      overflow: hidden;
+      height: 650px;
+      border-radius: 50px;
+      &.visual01 {
+        background-image: url("../images/main/pipeline_slide_1.png");
+      }
+      &.visual02 {
+        background-image: url("../images/main/pipeline_slide_2.png");
+      }
+    }
+    &::after {
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      content: "";
+      background-color: rgba(0, 0, 0, 0.5);
+      border-radius: 50px;
+      z-index: 1;
+    }
+  }
+  .info-box {
+    display: flex;
+    position: absolute;
+    top: 50%;
+    z-index: 5;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 0 100px;
+    color: #fff;
+    font-weight: 200;
+    height: 100%;
+    transform: translateY(-50%);
+    .title-slider {
+      overflow: hidden;
+
+      .swiper-wrapper {
+        align-items: center;
+        .swiper-slide {
+          width: 100%;
+        }
+      }
+    }
+    .txt-box {
+      padding: 80px;
+      border-radius: 30px;
+      color: #000;
+      width: 560px;
+      background-color: rgba(255, 255, 255, 0.7);
+      position: relative;
+      .swiper-slide {
+        display: flex;
+        flex-direction: column;
+
+        .btn {
+          align-self: flex-start;
+          margin-top: auto;
+        }
+      }
+      .heading02 {
+        font-size: 32px;
+        font-weight: 500;
+        margin-bottom: 20px;
+      }
+      .desc {
+        color: $gray-500;
+        font-size: 24px;
+        margin-bottom: 20px;
+      }
+      &::after {
+        display: block;
+        position: absolute;
+        top: 50%;
+        left: -600px;
+        width: 300px;
+        height: 1px;
+        content: "";
+        background-color: #ffffff;
+      }
+    }
+    .navigation {
+      position: absolute;
+      right: 50px;
+      bottom: 50px;
+      z-index: 2;
+    }
+
+    .heading03 {
+      font-size: 32px;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+    .desc {
+      color: $gray-500;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+  }
+  .rolling-wrap {
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .rolling-txt {
+    display: flex;
+    // 자식의 너비만큼 부모의 너비를 지정
+    width: max-content;
+    animation: rolling 10s ease-in-out infinite;
+  }
+
+  .rolling-txt > div {
+    flex: none;
+    color: #fcf9ff;
+
+    /* 이미지처럼 보이게 하는 스타일 예시 */
+    font-family: "Gugi", serif;
+    font-size: clamp(48px, 8vw, 120px);
+    white-space: nowrap;
+    // 흘러가는 글자사이 여백 패딩 롸이트
+    padding-right: 0.2em;
+    /* 아웃라인 스트로크 적용 */
+    // -webkit-text-stroke: 3px #000;
+    // text-stroke: 1px #000;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9);
+  }
+}
+.section04 {
+  background-color: $gray-400;
+  padding: 150px 0;
+  .notice {
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      li {
+        padding: 20px;
+        background-color: #fff;
+        border-radius: 10px;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        .title {
+          font-size: 24px;
+          font-weight: 500;
+        }
+      }
+      .arrow {
+        margin-left: auto;
+      }
     }
   }
 }
