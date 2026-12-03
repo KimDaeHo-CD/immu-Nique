@@ -4,7 +4,6 @@
 }
 
 body {
-  min-height: 5000px;
   font-family: "PT Serif", "Gugi", sans-serif;
 }
 
@@ -421,23 +420,114 @@ body {
   background-color: #aaaaaa;
   padding: 150px 0;
 }
-.section04 .notice .list {
+.section04 .title-box {
+  text-align: center;
+  margin-bottom: 100px;
+}
+.section04 .title-box .heading02 {
+  font-size: 24px;
+  color: #360063;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+.section04 .title-box h2 {
+  font-size: 24px;
+  color: #360063;
+}
+.section04 .title-box .pp {
+  color: #888888;
+  font-size: 40px;
+}
+.section04 .list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+.section04 .list li {
+  flex-basis: calc(33.333% - 30px);
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 50px;
+}
+.section04 .list li .title {
+  font-size: 24px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+.section04 .list li .desc {
+  color: #888888;
+}
+.section04 .list .notice .list {
   display: flex;
   flex-direction: column;
   gap: 15px;
 }
-.section04 .notice .list li {
-  padding: 20px;
+.section04 .list .notice .list li {
+  display: flex;
+  padding: 20px 20px 20px 50px;
   background-color: #fff;
   border-radius: 10px;
-  justify-content: space-between;
+  gap: 30px;
   align-items: center;
-  gap: 20px;
+  font-family: "Gugi", sans-serif;
 }
-.section04 .notice .list li .title {
+.section04 .list .notice .list li .sticker {
+  padding: 3px 15px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-family: "PT Serif", sans-serif;
+}
+.section04 .list .notice .list li .sticker.notice {
+  background-color: #ccc;
+  color: #360063;
+}
+.section04 .list .notice .list li .sticker.news {
+  background-color: #ccc;
+  color: #360063;
+}
+.section04 .list .title {
   font-size: 24px;
   font-weight: 500;
 }
-.section04 .notice .list .arrow {
+.section04 .list .arrow {
   margin-left: auto;
+  background-color: #360063;
+  color: #fff;
+  padding: 10px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+}
+
+.section05 .map {
+  height: 500px;
+}
+
+.footer {
+  padding: 100px;
+}
+.footer .container {
+  display: flex;
+  justify-content: space-between;
+}
+.footer .logo img {
+  width: 170px;
+}
+.footer .company-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.footer .company-info .item {
+  display: flex;
+  gap: 20px;
+}
+.footer .company-info .item dl {
+  display: flex;
+  align-items: center;
+}
+.footer .company-info .item dl dt:after {
+  content: ":";
+  display: inline-block;
+  padding: 0 10px;
 }
